@@ -8,20 +8,13 @@
 
 ---
 
-## 🚀 Szybki start
+## 📥 Pobieranie
 
-### Windows
-1. Pobierz i zainstaluj **[Node.js](https://nodejs.org/)** (wersja LTS)
-2. Uruchom `install.bat` — zainstaluje wszystkie zależności
-3. Uruchom `start.bat` — gotowe!
+Pobierz najnowszą wersję z zakładki **[Releases](https://github.com/xAksym/nexora-browser/releases)**.
 
-### Linux / macOS
-```bash
-chmod +x install.sh && ./install.sh
-npm start
-```
-
-> **Ręczna instalacja?** `npm install` → `npm start`
+1. Pobierz `Nexora Browser Setup.exe`
+2. Uruchom instalator
+3. Gotowe!
 
 ---
 
@@ -98,18 +91,6 @@ Kliknij ⚙️ na pasku narzędzi, żeby otworzyć panel ustawień. Dostępne se
 | `F10` | Monitor wydajności |
 | `Alt+←` | Wstecz |
 | `Alt+→` | Dalej |
-
----
-
-## 🔧 Budowanie instalatora
-
-```bash
-npm run build:win    # Windows (.exe)
-npm run build:mac    # macOS (.dmg)
-npm run build:linux  # Linux (.AppImage)
-```
-
-Gotowy instalator znajdziesz w folderze `dist/`.
 
 ---
 
