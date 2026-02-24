@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nexora Browser</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- TABS NAD NAVBAR -->
+  <div class="tabs-container">
+    <div class="tabs" id="tabs">
+      <div class="tab active" data-id="tab-1" data-group="">
+        <span class="tab-group-indicator"></span>
+        <span class="tab-title">Nowa karta</span>
+        <button class="tab-close">✕</button>
+      </div>
+    </div>
+    <button class="new-tab-button" id="new-tab">+</button>
+    <button class="tab-groups-button" id="tab-groups" title="Grupy kart">📁</button>
+  </div>
+
+  <!-- NAVBAR -->
+  <div class="navbar">
+    <div class="nav-controls">
+      <button class="nav-button" id="back" title="Wstecz">←</button>
+      <button class="nav-button" id="forward" title="Dalej">→</button>
+      <button class="nav-button" id="refresh" title="Odśwież">↻</button>
+      <button class="nav-button" id="home" title="Home">🏠</button>
+    </div>
+    
+    <div class="url-bar">
+      <span class="secure-icon">🔒</span>
+      <input type="text" id="url-input" placeholder="Wpisz adres URL lub szukaj...">
+    </div>
+    
+    <div class="nav-extras">
+      <!-- MINI STATUS (zamiast statusbar) -->
+      <div class="nav-status">
+        <span class="nav-status-item" id="vpn-status-mini" title="VPN Status">🔒</span>
+        <span class="nav-status-item" id="adblocker-status-mini" title="AdBlocker">
+          🛡️ <span id="ads-blocked-count">0</span>
+        </span>
+        <span class="nav-status-item" id="discord-status-mini" title="Discord RPC">🎮</span>
+      </div>
+      
+      <!-- PERFORMANCE WIDGET - ikona -->
+      <button class="nav-button performance-widget" id="performance-widget" title="Performance (F10)">
+        ⚡<span class="perf-badge" id="perf-badge">0%</span>
+      </button>
+      
+      <button class="nav-button" id="screenshot" title="Screenshot (Ctrl+Shift+S)">📸</button>
+      <button class="nav-button" id="extensions" title="Rozszerzenia">🧩</button>
+      <button class="nav-button" id="bookmarks" title="Zakładki">⭐</button>
+      <button class="nav-button" id="settings" title="Ustawienia">⚙️</button>
+      <button class="nav-button" id="menu" title="Menu">☰</button>
+    </div>
+  </div>
+
+  <!-- BROWSER CONTENT -->
+  <div class="browser-content">
+    <webview 
+      id="webview-1" 
+      src="newtab.html" 
+      class="webview active"
+      partition="persist:main"
+      allowpopups
+      webpreferences="contextIsolation=yes, javascript=yes, nodeIntegration=yes"
+    ></webview>
+  </div>
+
+  <!-- SETTINGS PANEL (nowy z sidebar) -->
+  <div class="settings-panel" id="settings-panel">
+    <div class="settings-panel-wrapper">
+      <div class="settings-panel-sidebar">
+        <h2>⚙️ Ustawienia</h2>
+        <nav class="settings-nav">
+          <button class="settings-nav-item active" data-section="appearance">🎨 Wygląd</button>
+          <button class="settings-nav-item" data-section="privacy">🔒 Prywatność</button>
+          <button class="settings-nav-item" data-section="vpn">🌐 VPN</button>
+          <button class="settings-nav-item" data-section="discord">🎮 Discord RPC</button>
+          <button class="settings-nav-item" data-section="import">📥 Import</button>
+          <button class="settings-nav-item" data-section="advanced">⚡ Zaawansowane</button>
+        </nav>
+      </div>
+      
+      <div class="settings-panel-main">
+        <div class="settings-panel-header">
+          <h3 id="settings-section-title">Wygląd</h3>
+          <button class="settings-panel-close" id="settings-panel-close">✕</button>
+        </div>
+        
+        <div class="settings-panel-content" id="settings-content">
+          <!-- Content loaded by renderer.js -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCREENSHOT OVERLAY -->
+  <div class="screenshot-overlay" id="screenshot-overlay" style="display: none;">
+    <div class="screenshot-toolbar">
+      <button id="screenshot-full">🖼️ Pełna strona</button>
+      <button id="screenshot-visible">👁️ Widoczny obszar</button>
+      <button id="screenshot-selection" class="active">✂️ Zaznaczenie</button>
+      <button id="screenshot-cancel">✕ Anuluj</button>
+    </div>
+    <div id="screenshot-info">Kliknij i przeciągnij aby zaznaczyć</div>
+    <canvas id="screenshot-canvas"></canvas>
+  </div>
+
+  <!-- OLD SETTINGS MENU (kept for import) -->
+  <div class="settings-menu" id="settings-menu">
+    <div class="settings-header">
+      <h2>Menu</h2>
+      <button id="close-settings">✕</button>
+    </div>
+    <div class="settings-content">
+      <button class="menu-item" id="import-brave"><span>📥</span> Importuj z Brave</button>
+      <button class="menu-item" id="import-chrome"><span>📥</span> Importuj z Chrome</button>
+      <button class="menu-item" id="import-firefox"><span>📥</span> Importuj z Firefox</button>
+      <hr>
+      <button class="menu-item" id="about"><span>ℹ️</span> O programie</button>
+    </div>
+  </div>
+
+  <!-- NOTIFICATION BAR -->
+  <div class="notification-bar" id="default-browser-notification" style="display: none;">
+    <span><strong>Nexora</strong> nie jest domyślną przeglądarką.</span>
+    <button class="notification-btn primary" id="set-default">Ustaw</button>
+    <button class="notification-btn" id="dismiss-notification">Zamknij</button>
+  </div>
+
+  <script src="renderer.js"></script>
+</body>
+</html>

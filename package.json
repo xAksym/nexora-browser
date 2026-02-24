@@ -1,0 +1,82 @@
+{
+  "name": "nexora-browser",
+  "version": "1.1.0",
+  "description": "Nexora - Nowoczesna przeglądarka z AdBlockerem, VPN, Discord Rich Presence i więcej",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder",
+    "build:win": "electron-builder --win --x64",
+    "build:mac": "electron-builder --mac",
+    "build:linux": "electron-builder --linux",
+    "build:all": "electron-builder --win --mac --linux"
+  },
+  "build": {
+    "appId": "com.nexora.browser",
+    "productName": "Nexora Browser",
+    "win": {
+      "target": [
+        "nsis",
+        "portable"
+      ],
+      "icon": "assets/icon.ico"
+    },
+    "mac": {
+      "target": [
+        "dmg",
+        "zip"
+      ],
+      "icon": "assets/icon.icns",
+      "category": "public.app-category.productivity"
+    },
+    "linux": {
+      "target": [
+        "AppImage",
+        "deb",
+        "rpm"
+      ],
+      "icon": "assets/icon.png",
+      "category": "Network"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "installerIcon": "assets/icon.ico",
+      "uninstallerIcon": "assets/icon.ico"
+    },
+    "portable": {
+      "artifactName": "NexoraBrowser-Portable.exe"
+    },
+    "files": [
+      "**/*",
+      "!**/.git/*",
+      "!**/node_modules/*/.bin",
+      "!**/node_modules/*/test"
+    ]
+  },
+  "keywords": [
+    "browser",
+    "electron",
+    "adblocker",
+    "vpn",
+    "discord",
+    "password-manager",
+    "extensions",
+    "privacy",
+    "nexora"
+  ],
+  "author": "Nexora Team",
+  "license": "MIT",
+  "devDependencies": {
+    "electron": "^40.4.0",
+    "electron-builder": "^26.7.0"
+  },
+  "dependencies": {
+    "@cliqz/adblocker-electron": "^1.26.0",
+    "cross-fetch": "^4.0.0",
+    "discord-rpc": "^4.0.1",
+    "electron-store": "^8.1.0"
+  }
+}
